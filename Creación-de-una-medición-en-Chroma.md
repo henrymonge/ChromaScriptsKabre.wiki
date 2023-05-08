@@ -9,10 +9,9 @@ De esta manera el primer paso es crear la fábrica y registrar dicha fábrica en
 
 Si no registramos el cálculo en este archivo, aunque la medición compile, Chroma no sabrá que existe y cuando se le pida en una "orden de trabajo" un archivo de entrada se va a dar un error en tiempo de ejecución.
 
-En los header de la medición, todos los métodos se definen en un namespace de la medición. En el ejemplo anterior sería ```namespace InlineDiscoEOPrecEnv```. Además en este namespace se deben definir los parámetros de la medición y otros objetos necesarios para el cálculo. Aquí se definen los párametros mediante `Struct`s , que 
+En los header de la medición, todos los métodos se definen en un namespace de la medición. En el ejemplo anterior sería ```namespace InlineDiscoEOPrecEnv```. Además en este namespace se deben definir los parámetros de la medición y otros objetos necesarios para el cálculo. Aquí se definen los párametros mediante `Struct`s. Cuando veamos el formato del archivo de entrada veremos que cada `Struct` corresponderá a una rama del árbol de un archivo de xml.
+
+Posteriormente, en el header debemos definir la clase `InlineMeas` que es la medición y que hereda de `AbsInlineMeasurement` y tenemos que definir los métodos `func` y `operator()` que se encarga de ejecutar la medición.
 
 
-En el archivo `lib/meas/inline/hadron/inline_hadron_aggregate.cc` debemos agregar el header file de nuestra medición y además registrar la medición:
-
-Chroma utiliza el modelo de fábricas para la implementación de sus mediciones. Para cada medición, se crea una fábrica específica, la cual es capaz de crear una medición con los p
 
