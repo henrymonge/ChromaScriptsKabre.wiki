@@ -11,7 +11,16 @@ Si no registramos el cálculo en este archivo, aunque la medición compile, Chro
 
 En los header de la medición, todos los métodos se definen en un namespace de la medición. En el ejemplo anterior sería ```namespace InlineDiscoEOPrecEnv```. Además en este namespace se deben definir los parámetros de la medición y otros objetos necesarios para el cálculo. Aquí se definen los párametros mediante `Struct`s. Cuando veamos el formato del archivo de entrada veremos que cada `Struct` corresponderá a una rama del árbol de un archivo de xml.
 
-Posteriormente, en el header debemos definir la clase `InlineMeas` que es la medición y que hereda de `AbsInlineMeasurement` y tenemos que definir los métodos `func` y `operator()` que se encarga de ejecutar la medición.
+Posteriormente, en el header debemos definir la clase `InlineMeas` que es la medición y que hereda de `AbsInlineMeasurement` y tenemos que definir los métodos `func` y `operator()` que se encarga de ejecutar la medición. Además se crean lectores de xml los cuales son utilizados por funciones read para leer los valores del archivo de entrada en los párametros. Por ejemplo:
+
+`XMLReader paramtop(xml, path);`
+`read(paramtop,"max_path_length",param.max_path_length);`
+
+Y para escribir al archivo de salida:
+
+`write(xml,"max_path_length",param.max_path_length);`
+
+
 
 
 
